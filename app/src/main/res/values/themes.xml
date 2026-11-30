@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LauncherInjector" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#7A1FA2</item>
+        <item name="colorPrimaryVariant">#5A0E80</item>
+        <item name="colorAccent">#F5A000</item>
+    </style>
+</resources>

@@ -1,0 +1,70 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*' # ex: v1.0, v1.2.3
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag à publier (ex: v1.0). Ignoré si déclenché par push tag.'
+        required: false
+
+permissions:
+  contents: write # nécessaire pour créer la release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build release APK (unsigned)
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Also build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Rename APKs with version
+        run: |
+          VERSION="${GITHUB_REF_NAME:-${{ github.event.inputs.tag }}}"
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/launcher-injector-${VERSION}-debug.apk
+          if [ -f app/build/outputs/apk/release/app-release-unsigned.apk ]; then
+            cp app/build/outputs/apk/release/app-release-unsigned.apk dist/launcher-injector-${VERSION}-release-unsigned.apk
+          fi
+          ls -lh dist/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name || github.event.inputs.tag }}
+          name: Launcher Injector ${{ github.ref_name || github.event.inputs.tag }}
+          generate_release_notes: true
+          files: dist/*.apk
+          body: |
+            ## Launcher Injector ${{ github.ref_name || github.event.inputs.tag }}
+
+            Télécharge le fichier `launcher-injector-*-debug.apk` ci-dessous et installe-le sur le téléphone.
+
+            **Après installation :**
+            1. Ouvrir LSPosed Manager → Modules → activer **Launcher Injector**.
+            2. Cocher la scope **Android System**.
+            3. Reboot.
+            4. Ouvrir l'app, ajouter les activités à injecter, reboot.
+
+            L'APK `release-unsigned` n'est pas signé et ne s'installera pas tel quel — à utiliser seulement si tu veux le signer toi-même avec apksigner.

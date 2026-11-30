@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LSPosed scope: the hook only loads into system_server ("android"). -->
+    <string-array name="xposed_scope">
+        <item>android</item>
+    </string-array>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Launcher Injector</string>
+
+    <string name="xposed_description">Injecte la catégorie LAUNCHER sur les activités choisies pour les faire apparaître dans le tiroir du launcher — sans modifier l\'APK ni casser la signature.</string>
+
+    <string name="header">Activités injectées</string>
+    <string name="status_hint">Actives dès l\'activation du module dans LSPosed + reboot. Chaque changement nécessite un reboot.</string>
+    <string name="status_inactive">⚠ Module non actif : active-le dans LSPosed ou Vector (scope « Système Android »), reboot, puis rouvre cette app. Sinon tes choix ne seront pas lus par le système.</string>
+    <string name="empty_hint">Aucune activité pour l\'instant. Appuie sur « Ajouter ».</string>
+    <string name="footer_hint">Long-press sur une entrée pour la retirer.</string>
+    <string name="add_button">Ajouter une activité</string>
+
+    <string name="pick_app">Choisir une app</string>
+    <string name="pick_activity">Choisir une activité</string>
+    <string name="no_activities">Cette app ne déclare aucune activité.</string>
+    <string name="added_reboot">Ajouté. Reboot nécessaire.</string>
+
+    <string name="remove_title">Retirer cette entrée ?</string>
+    <string name="remove">Retirer</string>
+
+    <string name="warn_title">Activité non exportée</string>
+    <string name="warn_not_exported">Cette activité est marquée exported=false. Le launcher ne pourra probablement pas la démarrer. Ajouter quand même ?</string>
+    <string name="add_anyway">Ajouter quand même</string>
+</resources>
