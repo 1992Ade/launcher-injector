@@ -43,8 +43,8 @@ This module takes the clean route. Inside `system_server`, it adds the selected 
                                                             └───────────────────────┘
 ```
 
-- **Xposed scope**: `android` (System Framework) only.
-- **Hook**: `queryIntentActivitiesInternal`, the internal resolver behind both `PackageManager.queryIntentActivities` and `LauncherApps.getActivityList`. The second one is what Launcher3 and most modern launchers use. The class is `ComputerEngine` on Android 13+ and `PackageManagerService` on Android 9 to 12.
+- **Xposed scope**: `android` (System Framework), where the hook runs, plus the module's own app (`fr.trollbox.injector`), which lets the framework share the settings with `system_server` and powers the self-check in the UI.
+- **Hook**: `queryIntentActivitiesInternal`, the internal resolver behind both `PackageManager.queryIntentActivities` and `LauncherApps.getActivityList`. The second one is what Launcher3 and most modern launchers use. The class is `ComputerEngine` on Android 13+, `PackageManagerService$ComputerEngine` on Android 12, and `PackageManagerService` on Android 9 to 11.
 - **Trigger**: only queries for `action=MAIN` + `category=LAUNCHER`, and never explicit queries that name a component.
 - **Per-package queries**: when the launcher queries a single package, only the targets of that package are injected, so no duplicates show up under other apps.
 - **Injection**: for each selected `(package, activity)` pair, a `ResolveInfo` is built from `AppGlobals.getPackageManager().getActivityInfo(...)` and appended to the result. Disabled activities are skipped.
@@ -93,18 +93,19 @@ Or open the folder in **Android Studio** and use Build → Build APK.
 
 1. Install the APK.
 2. Open **LSPosed** or **Vector** → **Modules** → enable **Launcher Injector**.
-3. Check the **System Framework** (`android`) scope. It is usually preselected.
+3. In its scope, check **both** **System Framework** (`android`) and **Launcher Injector** itself. Both are preselected on a fresh install. Some frameworks only apply the scope once at least one entry other than the module itself is checked.
 4. **Reboot.**
 5. Open Launcher Injector:
    - Tap **Add an activity**.
    - Pick the target app. System apps are listed first, marked with ⚙.
    - Pick the activity to inject. Each activity shows whether it is `exported`: only exported activities can be started by a launcher.
-6. **Reboot.**
-7. The activity now shows up in the app drawer with its own icon and label.
+6. Each entry shows a live self-check: **✓ visible to launchers** means the hook answers launcher queries with this activity. **✗ not injected** means it does not (see Debugging).
+7. **Reboot**, or restart your launcher, so it rebuilds its drawer.
+8. The activity now shows up in the app drawer with its own icon and label.
 
 To remove an entry, long-press it in the list, tap **Remove**, then reboot.
 
-If the app shows **"Module not active"**, the framework has not enabled the module yet. Your choices would be saved but the system could not read them. Enable the module, reboot, and reopen the app.
+The status line at the top tells you whether the framework loaded the module. If it shows **"Module not active"**, your choices are saved but the system cannot read them: enable the module with both scopes, reboot, and reopen the app.
 
 ## Example: Advanced Privacy on /e/OS
 
@@ -126,7 +127,7 @@ Translations live in `app/src/main/res/values-<lang>/strings.xml`. To add a lang
 The icon comes from [TrollBox](https://github.com/1992Ade/TrollBox) (a white cube on an orange-to-purple gradient), generated from its `Resources/icon-1024.png`:
 
 - `mipmap-*dpi/ic_launcher.png` and `ic_launcher_round.png`: rounded-square and round versions for Android 7 and below.
-- `drawable-nodpi/ic_launcher_art.png`: full-bleed version (432×432) used as the background layer of the adaptive icon on Android 8+. The cube stays within the safe zone, so launcher masks never crop it.
+- `drawable-nodpi/ic_launcher_art.png`: background layer of the adaptive icon on Android 8+ (432×432, i.e. 108 dp). The whole original icon fits the 72 dp area launchers display, and the hidden 18 dp margins continue its diagonal gradient. The cube keeps its original proportions instead of being zoomed in.
 
 To change the icon, replace these files, keeping the same names and sizes.
 
@@ -148,6 +149,14 @@ adb logcat | grep LauncherInjector
 ```
 
 At boot, it reports whether the settings file is readable and which `queryIntentActivitiesInternal` methods were hooked. If it says nothing was found, your ROM uses different internals: open an issue with the log and your Android version.
+
+How to read the app's indicators:
+
+| Status line | Entry | Meaning |
+|-------------|-------|---------|
+| Module not active | any | The framework did not load the module into its own app: check that it is enabled with both scopes, then reboot. |
+| Module active | ✗ not injected | The module is loaded, but the `system_server` hook does not answer. Check the logcat lines above (settings file readable? methods hooked?). |
+| Module active | ✓ visible to launchers | The injection works. If the drawer still lacks the activity, reboot or restart the launcher. |
 
 ## Project layout
 

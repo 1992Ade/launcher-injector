@@ -2,8 +2,8 @@
 <resources>
     <string name="xposed_description">Dodaje kategorię LAUNCHER do wybranych aktywności, aby pojawiły się w szufladzie aplikacji launchera, bez modyfikowania APK i bez łamania podpisów.</string>
     <string name="header">Wstrzyknięte aktywności</string>
-    <string name="status_hint">Działa po włączeniu modułu w LSPosed lub Vector i ponownym uruchomieniu urządzenia. Każda zmiana wymaga ponownego uruchomienia.</string>
-    <string name="status_inactive">⚠ Moduł nieaktywny: włącz go w LSPosed lub Vector z zakresem „System Framework” (android), uruchom ponownie i otwórz tę aplikację jeszcze raz. W przeciwnym razie system nie odczyta twoich wyborów.</string>
+    <string name="status_active">✓ Moduł aktywny. Wpisy oznaczone ✓ są już widoczne dla launcherów: uruchom ponownie, jeśli twój ich jeszcze nie pokazuje.</string>
+    <string name="status_inactive">⚠ Moduł nieaktywny: w LSPosed lub Vector włącz go i zaznacz w zakresie zarówno System Framework (android), jak i sam Launcher Injector, uruchom ponownie i otwórz tę aplikację jeszcze raz.</string>
     <string name="empty_hint">Brak aktywności. Stuknij „Dodaj aktywność”.</string>
     <string name="footer_hint">Przytrzymaj wpis, aby go usunąć.</string>
     <string name="add_button">Dodaj aktywność</string>
@@ -19,4 +19,6 @@
     <string name="add_anyway">Dodaj mimo to</string>
     <string name="exported">✓ eksportowana</string>
     <string name="not_exported">✗ nieeksportowana</string>
+    <string name="entry_ok">✓ widoczna dla launcherów</string>
+    <string name="entry_missing">✗ niewstrzyknięta</string>
 </resources>

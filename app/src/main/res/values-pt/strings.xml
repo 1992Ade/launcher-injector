@@ -2,8 +2,8 @@
 <resources>
     <string name="xposed_description">Adiciona a categoria LAUNCHER às atividades escolhidas para que apareçam na gaveta de apps, sem modificar nenhum APK nem quebrar assinaturas.</string>
     <string name="header">Atividades injetadas</string>
-    <string name="status_hint">Ativo depois de habilitar o módulo no LSPosed ou Vector e reiniciar o dispositivo. Cada alteração exige uma reinicialização.</string>
-    <string name="status_inactive">⚠ Módulo inativo: habilite-o no LSPosed ou Vector com o escopo \"System Framework\" (android), reinicie e abra este app novamente. Caso contrário, o sistema não conseguirá ler suas escolhas.</string>
+    <string name="status_active">✓ Módulo ativo. As entradas marcadas com ✓ já estão visíveis para os launchers: reinicie se o seu ainda não as mostra.</string>
+    <string name="status_inactive">⚠ Módulo inativo: no LSPosed ou Vector, habilite-o e marque no escopo tanto System Framework (android) quanto o próprio Launcher Injector, reinicie e abra este app novamente.</string>
     <string name="empty_hint">Nenhuma atividade ainda. Toque em \"Adicionar uma atividade\".</string>
     <string name="footer_hint">Toque e segure uma entrada para removê-la.</string>
     <string name="add_button">Adicionar uma atividade</string>
@@ -19,4 +19,6 @@
     <string name="add_anyway">Adicionar mesmo assim</string>
     <string name="exported">✓ exportada</string>
     <string name="not_exported">✗ não exportada</string>
+    <string name="entry_ok">✓ visível para os launchers</string>
+    <string name="entry_missing">✗ não injetada</string>
 </resources>

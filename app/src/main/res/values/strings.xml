@@ -3,8 +3,8 @@
     <string name="app_name" translatable="false">Launcher Injector</string>
     <string name="xposed_description">Adds the LAUNCHER category to the activities you pick so they show up in the launcher\'s app drawer, without modifying any APK or breaking signatures.</string>
     <string name="header">Injected activities</string>
-    <string name="status_hint">Active once the module is enabled in LSPosed or Vector and the device is rebooted. Every change needs a reboot.</string>
-    <string name="status_inactive">⚠ Module not active: enable it in LSPosed or Vector with the \"System Framework\" (android) scope, reboot, then reopen this app. Otherwise the system cannot read your choices.</string>
+    <string name="status_active">✓ Module active. Entries marked ✓ are already visible to launchers: reboot if yours doesn\'t show them yet.</string>
+    <string name="status_inactive">⚠ Module not active: in LSPosed or Vector, enable it and check both System Framework (android) and Launcher Injector itself in its scope, reboot, then reopen this app.</string>
     <string name="empty_hint">No activities yet. Tap \"Add an activity\".</string>
     <string name="footer_hint">Long-press an entry to remove it.</string>
     <string name="add_button">Add an activity</string>
@@ -20,4 +20,6 @@
     <string name="add_anyway">Add anyway</string>
     <string name="exported">✓ exported</string>
     <string name="not_exported">✗ not exported</string>
+    <string name="entry_ok">✓ visible to launchers</string>
+    <string name="entry_missing">✗ not injected</string>
 </resources>

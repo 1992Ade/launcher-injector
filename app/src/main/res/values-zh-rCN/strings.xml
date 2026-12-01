@@ -2,8 +2,8 @@
 <resources>
     <string name="xposed_description">为所选 Activity 添加 LAUNCHER 类别，使其出现在启动器的应用抽屉中，无需修改 APK，也不会破坏签名。</string>
     <string name="header">已注入的 Activity</string>
-    <string name="status_hint">在 LSPosed 或 Vector 中启用模块并重启设备后生效。每次更改都需要重启。</string>
-    <string name="status_inactive">⚠ 模块未激活：请在 LSPosed 或 Vector 中启用它，并勾选“System Framework”（android）作用域，重启后重新打开本应用。否则系统无法读取你的选择。</string>
+    <string name="status_active">✓ 模块已激活。标有 ✓ 的条目已对启动器可见：如果你的启动器仍未显示，请重启。</string>
+    <string name="status_inactive">⚠ 模块未激活：请在 LSPosed 或 Vector 中启用它，并在作用域中同时勾选 System Framework（android）和 Launcher Injector 本身，重启后重新打开本应用。</string>
     <string name="empty_hint">暂无 Activity。点击“添加 Activity”。</string>
     <string name="footer_hint">长按条目即可移除。</string>
     <string name="add_button">添加 Activity</string>
@@ -19,4 +19,6 @@
     <string name="add_anyway">仍要添加</string>
     <string name="exported">✓ 已导出</string>
     <string name="not_exported">✗ 未导出</string>
+    <string name="entry_ok">✓ 启动器可见</string>
+    <string name="entry_missing">✗ 未注入</string>
 </resources>

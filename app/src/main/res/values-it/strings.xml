@@ -2,8 +2,8 @@
 <resources>
     <string name="xposed_description">Aggiunge la categoria LAUNCHER alle activity scelte per farle comparire nel drawer delle app, senza modificare alcun APK né rompere le firme.</string>
     <string name="header">Activity iniettate</string>
-    <string name="status_hint">Attivo dopo aver abilitato il modulo in LSPosed o Vector e riavviato il dispositivo. Ogni modifica richiede un riavvio.</string>
-    <string name="status_inactive">⚠ Modulo non attivo: abilitalo in LSPosed o Vector con l\'ambito «System Framework» (android), riavvia e riapri questa app. Altrimenti il sistema non potrà leggere le tue scelte.</string>
+    <string name="status_active">✓ Modulo attivo. Le voci contrassegnate con ✓ sono già visibili ai launcher: riavvia se il tuo non le mostra ancora.</string>
+    <string name="status_inactive">⚠ Modulo non attivo: in LSPosed o Vector abilitalo e seleziona nell\'ambito sia System Framework (android) sia Launcher Injector stesso, riavvia e riapri questa app.</string>
     <string name="empty_hint">Nessuna activity per ora. Tocca «Aggiungi un\'activity».</string>
     <string name="footer_hint">Tieni premuta una voce per rimuoverla.</string>
     <string name="add_button">Aggiungi un\'activity</string>
@@ -19,4 +19,6 @@
     <string name="add_anyway">Aggiungi comunque</string>
     <string name="exported">✓ esportata</string>
     <string name="not_exported">✗ non esportata</string>
+    <string name="entry_ok">✓ visibile ai launcher</string>
+    <string name="entry_missing">✗ non iniettata</string>
 </resources>

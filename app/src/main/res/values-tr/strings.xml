@@ -2,8 +2,8 @@
 <resources>
     <string name="xposed_description">Seçtiğiniz activity\'lere LAUNCHER kategorisini ekleyerek başlatıcının uygulama çekmecesinde görünmelerini sağlar; hiçbir APK değiştirilmez, imzalar bozulmaz.</string>
     <string name="header">Eklenen activity\'ler</string>
-    <string name="status_hint">Modül LSPosed veya Vector\'da etkinleştirilip cihaz yeniden başlatıldıktan sonra çalışır. Her değişiklik yeniden başlatma gerektirir.</string>
-    <string name="status_inactive">⚠ Modül etkin değil: LSPosed veya Vector\'da \"System Framework\" (android) kapsamıyla etkinleştirin, yeniden başlatın ve bu uygulamayı tekrar açın. Aksi halde sistem seçimlerinizi okuyamaz.</string>
+    <string name="status_active">✓ Modül etkin. ✓ ile işaretli girdiler başlatıcılara zaten görünüyor: sizinki henüz göstermiyorsa yeniden başlatın.</string>
+    <string name="status_inactive">⚠ Modül etkin değil: LSPosed veya Vector\'da etkinleştirin ve kapsamda hem System Framework (android) hem de Launcher Injector\'ın kendisini seçin, yeniden başlatın ve bu uygulamayı tekrar açın.</string>
     <string name="empty_hint">Henüz activity yok. \"Activity ekle\"ye dokunun.</string>
     <string name="footer_hint">Kaldırmak için bir girdiye uzun basın.</string>
     <string name="add_button">Activity ekle</string>
@@ -19,4 +19,6 @@
     <string name="add_anyway">Yine de ekle</string>
     <string name="exported">✓ dışa aktarılmış</string>
     <string name="not_exported">✗ dışa aktarılmamış</string>
+    <string name="entry_ok">✓ başlatıcılara görünür</string>
+    <string name="entry_missing">✗ eklenmedi</string>
 </resources>

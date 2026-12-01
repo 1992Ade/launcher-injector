@@ -2,8 +2,8 @@
 <resources>
     <string name="xposed_description">Добавляет категорию LAUNCHER выбранным activity, чтобы они появились в списке приложений лаунчера, без изменения APK и без нарушения подписей.</string>
     <string name="header">Внедрённые activity</string>
-    <string name="status_hint">Работает после включения модуля в LSPosed или Vector и перезагрузки устройства. Каждое изменение требует перезагрузки.</string>
-    <string name="status_inactive">⚠ Модуль не активен: включите его в LSPosed или Vector с областью «System Framework» (android), перезагрузитесь и снова откройте это приложение. Иначе система не сможет прочитать ваш выбор.</string>
+    <string name="status_active">✓ Модуль активен. Записи с ✓ уже видны лаунчерам: перезагрузитесь, если ваш лаунчер их ещё не показывает.</string>
+    <string name="status_inactive">⚠ Модуль не активен: в LSPosed или Vector включите его и отметьте в области действия и System Framework (android), и сам Launcher Injector, перезагрузитесь и снова откройте это приложение.</string>
     <string name="empty_hint">Пока нет activity. Нажмите «Добавить activity».</string>
     <string name="footer_hint">Удерживайте запись, чтобы удалить её.</string>
     <string name="add_button">Добавить activity</string>
@@ -19,4 +19,6 @@
     <string name="add_anyway">Всё равно добавить</string>
     <string name="exported">✓ экспортирована</string>
     <string name="not_exported">✗ не экспортирована</string>
+    <string name="entry_ok">✓ видна лаунчерам</string>
+    <string name="entry_missing">✗ не внедрена</string>
 </resources>

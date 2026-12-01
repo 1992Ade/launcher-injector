@@ -27,6 +27,7 @@ import java.io.File
 class MainActivity : AppCompatActivity() {
 
     private lateinit var prefs: SharedPreferences
+    private lateinit var status: TextView
     private lateinit var listView: ListView
     private lateinit var emptyText: TextView
     private var frameworkActive = true
@@ -40,9 +41,7 @@ class MainActivity : AppCompatActivity() {
         listView = findViewById(R.id.list)
         emptyText = findViewById(R.id.empty)
         val addButton = findViewById<Button>(R.id.add)
-        val status = findViewById<TextView>(R.id.status)
-
-        status.text = getString(if (frameworkActive) R.string.status_hint else R.string.status_inactive)
+        status = findViewById(R.id.status)
 
         addButton.setOnClickListener { showAppPicker() }
         refreshList()
@@ -51,6 +50,28 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refreshList()
+    }
+
+    private fun refreshStatus() {
+        status.text = getString(
+            if (ModuleStatus.isActive() && frameworkActive) R.string.status_active
+            else R.string.status_inactive
+        )
+    }
+
+    /**
+     * Self-test: ask the package manager the same question a launcher asks. If the
+     * system_server hook works, the injected activities are in the answer right away
+     * (no reboot needed for this check; the launcher itself may need one).
+     */
+    private fun visibleToLaunchers(): Set<String> = try {
+        val query = android.content.Intent(android.content.Intent.ACTION_MAIN)
+            .addCategory(android.content.Intent.CATEGORY_LAUNCHER)
+        packageManager.queryIntentActivities(query, PackageManager.MATCH_ALL)
+            .mapNotNull { it.activityInfo?.let { ai -> "${ai.packageName}/${ai.name}" } }
+            .toSet()
+    } catch (_: Throwable) {
+        emptySet()
     }
 
     // --- Prefs ----------------------------------------------------------------
@@ -95,7 +116,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshList() {
+        refreshStatus()
         val items = currentTargets()
+        val visible = visibleToLaunchers()
         emptyText.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
 
         val displayed = items.map { entry ->
@@ -110,7 +133,8 @@ class MainActivity : AppCompatActivity() {
                 } catch (_: Throwable) {
                     pkg
                 }
-                "$label\n$pkg\n$activity"
+                val check = getString(if (entry in visible) R.string.entry_ok else R.string.entry_missing)
+                "$label\n$activity\n$check"
             }
         }
 
@@ -210,6 +234,7 @@ class MainActivity : AppCompatActivity() {
         set.add("$pkg/$activity")
         saveTargets(set)
         refreshList()
+        listView.postDelayed({ refreshList() }, 1500)
         Toast.makeText(this, R.string.added_reboot, Toast.LENGTH_LONG).show()
     }
 }

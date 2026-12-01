@@ -6,6 +6,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ResolveInfo
 import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.XC_MethodHook
+import de.robv.android.xposed.XC_MethodReplacement
 import de.robv.android.xposed.XSharedPreferences
 import de.robv.android.xposed.XposedBridge
 import de.robv.android.xposed.XposedHelpers
@@ -41,6 +42,10 @@ class XposedHook : IXposedHookLoadPackage {
     private lateinit var prefs: XSharedPreferences
 
     override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam) {
+        if (lpparam.packageName == APPLICATION_ID) {
+            hookSelf(lpparam)
+            return
+        }
         if (lpparam.packageName != "android") return
 
         prefs = XSharedPreferences(APPLICATION_ID, PREFS_NAME)
@@ -48,8 +53,9 @@ class XposedHook : IXposedHookLoadPackage {
 
         var hooked = 0
         for (className in listOf(
-            "com.android.server.pm.ComputerEngine",        // Android 13+
-            "com.android.server.pm.PackageManagerService"  // Android 9-12
+            "com.android.server.pm.ComputerEngine",                       // Android 13+
+            "com.android.server.pm.PackageManagerService\$ComputerEngine", // Android 12 / 12L
+            "com.android.server.pm.PackageManagerService"                 // Android 9-12
         )) {
             val cls = XposedHelpers.findClassIfExists(className, lpparam.classLoader) ?: continue
             val n = XposedBridge.hookAllMethods(cls, "queryIntentActivitiesInternal", injectHook).size
@@ -58,6 +64,22 @@ class XposedHook : IXposedHookLoadPackage {
         }
         if (hooked == 0) {
             XposedBridge.log("$TAG: no queryIntentActivitiesInternal found, module inactive on this ROM")
+        }
+    }
+
+    /**
+     * Runs inside the module's own app (it is part of the scope). Lets the UI know the
+     * framework loaded the module, so it can tell "not enabled" apart from "enabled but
+     * the injection does not work on this ROM".
+     */
+    private fun hookSelf(lpparam: XC_LoadPackage.LoadPackageParam) {
+        try {
+            XposedHelpers.findAndHookMethod(
+                "fr.trollbox.injector.ModuleStatus", lpparam.classLoader,
+                "isActive", XC_MethodReplacement.returnConstant(true)
+            )
+        } catch (t: Throwable) {
+            XposedBridge.log("$TAG: self hook failed: $t")
         }
     }
 

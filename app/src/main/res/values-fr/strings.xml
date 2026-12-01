@@ -2,8 +2,8 @@
 <resources>
     <string name="xposed_description">Ajoute la catégorie LAUNCHER aux activités choisies pour les faire apparaître dans le tiroir d\'applications, sans modifier d\'APK ni casser de signature.</string>
     <string name="header">Activités injectées</string>
-    <string name="status_hint">Actif une fois le module activé dans LSPosed ou Vector et l\'appareil redémarré. Chaque changement nécessite un redémarrage.</string>
-    <string name="status_inactive">⚠ Module inactif : active-le dans LSPosed ou Vector avec la portée « System Framework » (android), redémarre, puis rouvre cette app. Sinon le système ne pourra pas lire tes choix.</string>
+    <string name="status_active">✓ Module actif. Les entrées marquées ✓ sont déjà visibles par les launchers : redémarre si le tien ne les affiche pas encore.</string>
+    <string name="status_inactive">⚠ Module inactif : dans LSPosed ou Vector, active-le et coche dans sa portée à la fois System Framework (android) et Launcher Injector lui-même, redémarre, puis rouvre cette app.</string>
     <string name="empty_hint">Aucune activité pour l\'instant. Appuie sur « Ajouter une activité ».</string>
     <string name="footer_hint">Appui long sur une entrée pour la retirer.</string>
     <string name="add_button">Ajouter une activité</string>
@@ -19,4 +19,6 @@
     <string name="add_anyway">Ajouter quand même</string>
     <string name="exported">✓ exportée</string>
     <string name="not_exported">✗ non exportée</string>
+    <string name="entry_ok">✓ visible par les launchers</string>
+    <string name="entry_missing">✗ non injectée</string>
 </resources>

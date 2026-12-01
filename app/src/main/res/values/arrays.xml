@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- LSPosed scope: the hook only loads into system_server ("android"). -->
+    <!-- Xposed scope:
+         - android: system_server, where the launcher queries are answered (the actual hook).
+         - fr.trollbox.injector: the module's own app, so the framework enables the shared
+           preferences and the self-check in the UI. -->
     <string-array name="xposed_scope">
         <item>android</item>
+        <item>fr.trollbox.injector</item>
     </string-array>
 </resources>

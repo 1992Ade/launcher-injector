@@ -1,2 +1,3 @@
 -keep class fr.trollbox.injector.XposedHook { *; }
 -keep class * implements de.robv.android.xposed.IXposedHookLoadPackage { *; }
+-keep class fr.trollbox.injector.ModuleStatus { *; }

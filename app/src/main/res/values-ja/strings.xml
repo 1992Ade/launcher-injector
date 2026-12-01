@@ -2,8 +2,8 @@
 <resources>
     <string name="xposed_description">選択したアクティビティに LAUNCHER カテゴリを追加し、ランチャーのアプリドロワーに表示させます。APK の改変も署名の破損もありません。</string>
     <string name="header">追加済みのアクティビティ</string>
-    <string name="status_hint">LSPosed または Vector でモジュールを有効にし、端末を再起動すると有効になります。変更のたびに再起動が必要です。</string>
-    <string name="status_inactive">⚠ モジュールが無効です：LSPosed または Vector で「System Framework」（android）スコープを指定して有効にし、再起動してからこのアプリを開き直してください。そうしないと、システムが設定を読み込めません。</string>
+    <string name="status_active">✓ モジュールは有効です。✓ の付いた項目はすでにランチャーから見えています。表示されない場合は再起動してください。</string>
+    <string name="status_inactive">⚠ モジュールが無効です：LSPosed または Vector で有効にし、スコープで System Framework（android）と Launcher Injector 自身の両方を選択して、再起動後にこのアプリを開き直してください。</string>
     <string name="empty_hint">まだアクティビティがありません。「アクティビティを追加」をタップしてください。</string>
     <string name="footer_hint">項目を長押しすると削除できます。</string>
     <string name="add_button">アクティビティを追加</string>
@@ -19,4 +19,6 @@
     <string name="add_anyway">それでも追加</string>
     <string name="exported">✓ エクスポート済み</string>
     <string name="not_exported">✗ 未エクスポート</string>
+    <string name="entry_ok">✓ ランチャーに表示</string>
+    <string name="entry_missing">✗ 未注入</string>
 </resources>
