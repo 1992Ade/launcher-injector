@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">選択したアクティビティに LAUNCHER カテゴリを追加し、ランチャーのアプリドロワーに表示させます。APK の改変も署名の破損もありません。</string>
+    <string name="header">追加済みのアクティビティ</string>
+    <string name="status_hint">LSPosed または Vector でモジュールを有効にし、端末を再起動すると有効になります。変更のたびに再起動が必要です。</string>
+    <string name="status_inactive">⚠ モジュールが無効です：LSPosed または Vector で「System Framework」（android）スコープを指定して有効にし、再起動してからこのアプリを開き直してください。そうしないと、システムが設定を読み込めません。</string>
+    <string name="empty_hint">まだアクティビティがありません。「アクティビティを追加」をタップしてください。</string>
+    <string name="footer_hint">項目を長押しすると削除できます。</string>
+    <string name="add_button">アクティビティを追加</string>
+    <string name="pick_app">アプリを選択</string>
+    <string name="pick_activity">アクティビティを選択</string>
+    <string name="no_activities">このアプリにはアクティビティが宣言されていません。</string>
+    <string name="read_failed">%1$s を読み込めません</string>
+    <string name="added_reboot">追加しました。再起動が必要です。</string>
+    <string name="remove_title">この項目を削除しますか？</string>
+    <string name="remove">削除</string>
+    <string name="warn_title">エクスポートされていないアクティビティ</string>
+    <string name="warn_not_exported">このアクティビティは exported=false です。ランチャーから起動できない可能性が高いです。それでも追加しますか？</string>
+    <string name="add_anyway">それでも追加</string>
+    <string name="exported">✓ エクスポート済み</string>
+    <string name="not_exported">✗ 未エクスポート</string>
+</resources>

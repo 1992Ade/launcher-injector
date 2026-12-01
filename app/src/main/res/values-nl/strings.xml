@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Voegt de categorie LAUNCHER toe aan de gekozen activities zodat ze in de app-lade van de launcher verschijnen, zonder een APK te wijzigen of handtekeningen te breken.</string>
+    <string name="header">Geïnjecteerde activities</string>
+    <string name="status_hint">Actief zodra de module in LSPosed of Vector is ingeschakeld en het toestel opnieuw is opgestart. Elke wijziging vereist een herstart.</string>
+    <string name="status_inactive">⚠ Module niet actief: schakel hem in LSPosed of Vector in met het bereik ‘System Framework’ (android), herstart en open deze app opnieuw. Anders kan het systeem je keuzes niet lezen.</string>
+    <string name="empty_hint">Nog geen activities. Tik op ‘Activity toevoegen’.</string>
+    <string name="footer_hint">Houd een item lang ingedrukt om het te verwijderen.</string>
+    <string name="add_button">Activity toevoegen</string>
+    <string name="pick_app">Kies een app</string>
+    <string name="pick_activity">Kies een activity</string>
+    <string name="no_activities">Deze app declareert geen activities.</string>
+    <string name="read_failed">Kan %1$s niet lezen</string>
+    <string name="added_reboot">Toegevoegd. Herstart vereist.</string>
+    <string name="remove_title">Dit item verwijderen?</string>
+    <string name="remove">Verwijderen</string>
+    <string name="warn_title">Activity niet geëxporteerd</string>
+    <string name="warn_not_exported">Deze activity is gemarkeerd als exported=false. De launcher kan hem waarschijnlijk niet starten. Toch toevoegen?</string>
+    <string name="add_anyway">Toch toevoegen</string>
+    <string name="exported">✓ geëxporteerd</string>
+    <string name="not_exported">✗ niet geëxporteerd</string>
+</resources>

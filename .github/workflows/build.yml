@@ -5,7 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-  workflow_dispatch: # bouton "Run workflow" manuel dans l'onglet Actions
+  workflow_dispatch: # manual "Run workflow" button in the Actions tab
 
 jobs:
   build:

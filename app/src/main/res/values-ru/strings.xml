@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Добавляет категорию LAUNCHER выбранным activity, чтобы они появились в списке приложений лаунчера, без изменения APK и без нарушения подписей.</string>
+    <string name="header">Внедрённые activity</string>
+    <string name="status_hint">Работает после включения модуля в LSPosed или Vector и перезагрузки устройства. Каждое изменение требует перезагрузки.</string>
+    <string name="status_inactive">⚠ Модуль не активен: включите его в LSPosed или Vector с областью «System Framework» (android), перезагрузитесь и снова откройте это приложение. Иначе система не сможет прочитать ваш выбор.</string>
+    <string name="empty_hint">Пока нет activity. Нажмите «Добавить activity».</string>
+    <string name="footer_hint">Удерживайте запись, чтобы удалить её.</string>
+    <string name="add_button">Добавить activity</string>
+    <string name="pick_app">Выберите приложение</string>
+    <string name="pick_activity">Выберите activity</string>
+    <string name="no_activities">Это приложение не объявляет ни одной activity.</string>
+    <string name="read_failed">Не удаётся прочитать %1$s</string>
+    <string name="added_reboot">Добавлено. Требуется перезагрузка.</string>
+    <string name="remove_title">Удалить эту запись?</string>
+    <string name="remove">Удалить</string>
+    <string name="warn_title">Activity не экспортирована</string>
+    <string name="warn_not_exported">Эта activity помечена как exported=false. Скорее всего, лаунчер не сможет её запустить. Всё равно добавить?</string>
+    <string name="add_anyway">Всё равно добавить</string>
+    <string name="exported">✓ экспортирована</string>
+    <string name="not_exported">✗ не экспортирована</string>
+</resources>

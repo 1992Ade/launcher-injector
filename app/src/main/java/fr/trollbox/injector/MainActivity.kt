@@ -168,7 +168,7 @@ class MainActivity : AppCompatActivity() {
         val info = try {
             pm.getPackageInfo(app.pkg, PackageManager.GET_ACTIVITIES)
         } catch (t: Throwable) {
-            Toast.makeText(this, "Impossible de lire ${app.pkg}", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.read_failed, app.pkg), Toast.LENGTH_LONG).show()
             return
         }
         val activities: Array<ActivityInfo> = info.activities ?: emptyArray()
@@ -179,7 +179,7 @@ class MainActivity : AppCompatActivity() {
 
         val labels = activities.map {
             val short = it.name.removePrefix(app.pkg)
-            val exportedTag = if (it.exported) "✓ exported" else "✗ NON exported"
+            val exportedTag = getString(if (it.exported) R.string.exported else R.string.not_exported)
             "$short\n$exportedTag"
         }.toTypedArray()
 

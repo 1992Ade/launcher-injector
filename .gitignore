@@ -13,3 +13,5 @@ local.properties
 *.ap_
 app/build/
 app/release/
+*.jks
+*.keystore

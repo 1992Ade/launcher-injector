@@ -1,25 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Launcher Injector</string>
-
-    <string name="xposed_description">Injecte la catégorie LAUNCHER sur les activités choisies pour les faire apparaître dans le tiroir du launcher — sans modifier l\'APK ni casser la signature.</string>
-
-    <string name="header">Activités injectées</string>
-    <string name="status_hint">Actives dès l\'activation du module dans LSPosed + reboot. Chaque changement nécessite un reboot.</string>
-    <string name="status_inactive">⚠ Module non actif : active-le dans LSPosed ou Vector (scope « Système Android »), reboot, puis rouvre cette app. Sinon tes choix ne seront pas lus par le système.</string>
-    <string name="empty_hint">Aucune activité pour l\'instant. Appuie sur « Ajouter ».</string>
-    <string name="footer_hint">Long-press sur une entrée pour la retirer.</string>
-    <string name="add_button">Ajouter une activité</string>
-
-    <string name="pick_app">Choisir une app</string>
-    <string name="pick_activity">Choisir une activité</string>
-    <string name="no_activities">Cette app ne déclare aucune activité.</string>
-    <string name="added_reboot">Ajouté. Reboot nécessaire.</string>
-
-    <string name="remove_title">Retirer cette entrée ?</string>
-    <string name="remove">Retirer</string>
-
-    <string name="warn_title">Activité non exportée</string>
-    <string name="warn_not_exported">Cette activité est marquée exported=false. Le launcher ne pourra probablement pas la démarrer. Ajouter quand même ?</string>
-    <string name="add_anyway">Ajouter quand même</string>
+    <string name="app_name" translatable="false">Launcher Injector</string>
+    <string name="xposed_description">Adds the LAUNCHER category to the activities you pick so they show up in the launcher\'s app drawer, without modifying any APK or breaking signatures.</string>
+    <string name="header">Injected activities</string>
+    <string name="status_hint">Active once the module is enabled in LSPosed or Vector and the device is rebooted. Every change needs a reboot.</string>
+    <string name="status_inactive">⚠ Module not active: enable it in LSPosed or Vector with the \"System Framework\" (android) scope, reboot, then reopen this app. Otherwise the system cannot read your choices.</string>
+    <string name="empty_hint">No activities yet. Tap \"Add an activity\".</string>
+    <string name="footer_hint">Long-press an entry to remove it.</string>
+    <string name="add_button">Add an activity</string>
+    <string name="pick_app">Pick an app</string>
+    <string name="pick_activity">Pick an activity</string>
+    <string name="no_activities">This app declares no activities.</string>
+    <string name="read_failed">Cannot read %1$s</string>
+    <string name="added_reboot">Added. Reboot required.</string>
+    <string name="remove_title">Remove this entry?</string>
+    <string name="remove">Remove</string>
+    <string name="warn_title">Activity not exported</string>
+    <string name="warn_not_exported">This activity is marked exported=false. The launcher will most likely be unable to start it. Add it anyway?</string>
+    <string name="add_anyway">Add anyway</string>
+    <string name="exported">✓ exported</string>
+    <string name="not_exported">✗ not exported</string>
 </resources>

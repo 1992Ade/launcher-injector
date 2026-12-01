@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Añade la categoría LAUNCHER a las actividades que elijas para que aparezcan en el cajón de aplicaciones, sin modificar ningún APK ni romper firmas.</string>
+    <string name="header">Actividades inyectadas</string>
+    <string name="status_hint">Activo cuando el módulo está habilitado en LSPosed o Vector y el dispositivo se ha reiniciado. Cada cambio requiere un reinicio.</string>
+    <string name="status_inactive">⚠ Módulo inactivo: habilítalo en LSPosed o Vector con el ámbito «System Framework» (android), reinicia y vuelve a abrir esta app. Si no, el sistema no podrá leer tu selección.</string>
+    <string name="empty_hint">Aún no hay actividades. Pulsa «Añadir una actividad».</string>
+    <string name="footer_hint">Mantén pulsada una entrada para quitarla.</string>
+    <string name="add_button">Añadir una actividad</string>
+    <string name="pick_app">Elegir una app</string>
+    <string name="pick_activity">Elegir una actividad</string>
+    <string name="no_activities">Esta app no declara ninguna actividad.</string>
+    <string name="read_failed">No se puede leer %1$s</string>
+    <string name="added_reboot">Añadido. Es necesario reiniciar.</string>
+    <string name="remove_title">¿Quitar esta entrada?</string>
+    <string name="remove">Quitar</string>
+    <string name="warn_title">Actividad no exportada</string>
+    <string name="warn_not_exported">Esta actividad está marcada como exported=false. Probablemente el launcher no podrá abrirla. ¿Añadirla de todos modos?</string>
+    <string name="add_anyway">Añadir de todos modos</string>
+    <string name="exported">✓ exportada</string>
+    <string name="not_exported">✗ no exportada</string>
+</resources>

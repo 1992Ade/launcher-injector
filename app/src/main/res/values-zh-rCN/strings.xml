@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">为所选 Activity 添加 LAUNCHER 类别，使其出现在启动器的应用抽屉中，无需修改 APK，也不会破坏签名。</string>
+    <string name="header">已注入的 Activity</string>
+    <string name="status_hint">在 LSPosed 或 Vector 中启用模块并重启设备后生效。每次更改都需要重启。</string>
+    <string name="status_inactive">⚠ 模块未激活：请在 LSPosed 或 Vector 中启用它，并勾选“System Framework”（android）作用域，重启后重新打开本应用。否则系统无法读取你的选择。</string>
+    <string name="empty_hint">暂无 Activity。点击“添加 Activity”。</string>
+    <string name="footer_hint">长按条目即可移除。</string>
+    <string name="add_button">添加 Activity</string>
+    <string name="pick_app">选择应用</string>
+    <string name="pick_activity">选择 Activity</string>
+    <string name="no_activities">此应用未声明任何 Activity。</string>
+    <string name="read_failed">无法读取 %1$s</string>
+    <string name="added_reboot">已添加，需要重启。</string>
+    <string name="remove_title">移除此条目？</string>
+    <string name="remove">移除</string>
+    <string name="warn_title">Activity 未导出</string>
+    <string name="warn_not_exported">此 Activity 标记为 exported=false，启动器很可能无法启动它。仍要添加吗？</string>
+    <string name="add_anyway">仍要添加</string>
+    <string name="exported">✓ 已导出</string>
+    <string name="not_exported">✗ 未导出</string>
+</resources>

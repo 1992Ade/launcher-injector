@@ -1,13 +1,13 @@
 # Launcher Injector
 
-> Module LSPosed qui rend n'importe quelle activité Android (y compris une activité d'app système) visible dans le tiroir du launcher, **sans patcher d'APK** et **sans casser aucune signature**.
+> An Xposed module (LSPosed / Vector) that makes any Android activity, including activities of system apps, show up in the launcher's app drawer. **No APK patching, no broken signatures.**
 
 [![Build APK](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
-[![Release](../../actions/workflows/release.yml/badge.svg)](../../actions/workflows/release.yml)
+[![Release APK](../../actions/workflows/release.yml/badge.svg)](../../actions/workflows/release.yml)
 
-## Pourquoi
+## Why
 
-Sur Android, une app n'apparaît dans le tiroir du launcher que si au moins une de ses activités déclare dans son `AndroidManifest.xml` :
+On Android, an app only appears in the app drawer if at least one of its activities declares this in its `AndroidManifest.xml`:
 
 ```xml
 <intent-filter>
@@ -16,67 +16,69 @@ Sur Android, une app n'apparaît dans le tiroir du launcher que si au moins une 
 </intent-filter>
 ```
 
-Beaucoup d'apps système ne le font pas : elles sont accessibles seulement via les Paramètres ou un deep-link. Cas typique sur **/e/OS** : `Advanced Privacy` est dans les paramètres mais introuvable dans le drawer.
+Many system apps don't. They can only be reached from Settings or through a deep link. A typical case is **Advanced Privacy** on **/e/OS**: it lives in Settings but is nowhere to be found in the drawer.
 
-Les solutions classiques sont lourdes :
+The usual workarounds all have drawbacks:
 
-- **Patcher l'APK** (apktool, MT Manager, NP Manager) → casse la signature, l'app perd ses permissions système privilégiées, à refaire à chaque OTA.
-- **Module Magisk systemless replace** → même problème de signature, maintenance à chaque mise à jour.
-- **Raccourci sur l'écran d'accueil via Activity Launcher** → fonctionne mais pas de vraie entrée dans le drawer.
+- **Patching the APK** (apktool, MT Manager, NP Manager) breaks the signature. The app loses its privileged system permissions, and you have to redo it after every OTA update.
+- **A systemless Magisk replacement** has the same signature problem and the same maintenance burden.
+- **A home screen shortcut** (Activity Launcher, App Manager) works, but it is not a real entry in the app drawer.
 
-Ce module fait la chose propre : il injecte le résultat à la volée dans la réponse du résolveur interne du gestionnaire de paquets, directement dans `system_server`. Côté launcher, l'activité semble déclarer LAUNCHER d'origine. Aucune donnée persistée côté système, aucun fichier modifié, totalement réversible.
+This module takes the clean route. Inside `system_server`, it adds the selected activities to the package manager's answer on the fly. To the launcher, they look as if they had declared `LAUNCHER` all along. Nothing is written to the system and no file is modified, so it is fully reversible.
 
-## Comment ça marche
+## How it works
 
 ```
-┌─────────────┐    queryIntentActivities(MAIN+LAUNCHER)    ┌──────────────────┐
-│   Launcher  │ ─────────────────────────────────────────▶ │   system_server  │
-└─────────────┘                                            │                  │
-       ▲                                                   │ queryIntent-     │
-       │           List<ResolveInfo>                       │ ActivitiesInternal│
-       │     (+ nos activités injectées)                   │                  │
-       └──────────────────────────────────────────────── ◀─│  ← hook LSPosed  │
-                                                           └──────────────────┘
-                                                                    ▲
-                                                                    │ lit la liste
-                                                                    │ des cibles
-                                                           ┌────────┴──────────┐
-                                                           │ XSharedPreferences │
-                                                           │ (UI du module)     │
-                                                           └────────────────────┘
+┌─────────────┐   "which activities are MAIN + LAUNCHER?"   ┌───────────────────────┐
+│  Launcher   │ ──────────────────────────────────────────▶ │     system_server     │
+└─────────────┘                                             │                       │
+       ▲                                                    │ queryIntentActivities │
+       │            List<ResolveInfo>                       │   Internal  ◀── hook  │
+       │       (+ the injected activities)                  │                       │
+       └─────────────────────────────────────────────────── └───────────┬───────────┘
+                                                                        │ reads the targets
+                                                            ┌───────────┴───────────┐
+                                                            │  XSharedPreferences   │
+                                                            │   (module settings)   │
+                                                            └───────────────────────┘
 ```
 
-- **Scope LSPosed** : `android` uniquement.
-- **Hook** : `queryIntentActivitiesInternal`, le résolveur interne par lequel passent à la fois `PackageManager.queryIntentActivities` et `LauncherApps.getActivityList` (utilisé par Launcher3 et la plupart des launchers récents). Classe `ComputerEngine` sur Android 13+, `PackageManagerService` sur Android 9 à 12.
-- **Requêtes par package** : si le launcher interroge un seul package, seules les cibles de ce package sont injectées (pas de doublons sous d'autres apps).
-- **Déclenchement** : seulement quand l'Intent demandé est `action=MAIN` + `category=LAUNCHER`.
-- **Injection** : pour chaque paire `(package, activité)` sélectionnée dans l'UI, un `ResolveInfo` est construit via `AppGlobals.getPackageManager().getActivityInfo(...)` et ajouté au résultat renvoyé au launcher.
-- **Icône & nom** affichés dans le drawer = ceux déclarés dans le manifest de l'activité cible (donc l'icône originelle de l'app, pas celle du module).
+- **Xposed scope**: `android` (System Framework) only.
+- **Hook**: `queryIntentActivitiesInternal`, the internal resolver behind both `PackageManager.queryIntentActivities` and `LauncherApps.getActivityList`. The second one is what Launcher3 and most modern launchers use. The class is `ComputerEngine` on Android 13+ and `PackageManagerService` on Android 9 to 12.
+- **Trigger**: only queries for `action=MAIN` + `category=LAUNCHER`, and never explicit queries that name a component.
+- **Per-package queries**: when the launcher queries a single package, only the targets of that package are injected, so no duplicates show up under other apps.
+- **Injection**: for each selected `(package, activity)` pair, a `ResolveInfo` is built from `AppGlobals.getPackageManager().getActivityInfo(...)` and appended to the result. Disabled activities are skipped.
+- **Icon and label** shown in the drawer are the target activity's own, not the module's.
 
-## Prérequis
+## Requirements
 
-- Android **9+** pour le hook (l'app s'installe dès Android 8.0, minSdk 26).
-- Téléphone rooté avec un framework Xposed actif :
-  - **Vector** (JingMatrix, successeur recommandé) : toutes versions.
-  - **LSPosed** : toutes versions, y compris 2.x.
-- Le module utilise l'**API Xposed legacy 82** (`de.robv.android.xposed:api:82`), avec `xposedminversion=93` pour activer le nouveau `XSharedPreferences`. Les frameworks actuels supportent l'API 82 et l'API moderne 101+. L'API moderne 100 n'est plus supportée par LSPosed 2.0.1+ ni par Vector 2.1+ : c'est pour ça que le module reste en legacy, la seule API qui marche partout.
-- Un launcher qui respecte `queryIntentActivities` (c'est le cas de tous les launchers mainstream : Bliss, Lawnchair, Nova, Pixel Launcher, etc.).
+- Android **9+** for the hook (the app itself installs on Android 8.0+, minSdk 26).
+- A rooted device with an active Xposed framework:
+  - **Vector** (JingMatrix): all versions.
+  - **LSPosed**: all versions, including 2.x.
+- A launcher that uses the system package manager. All mainstream launchers do: Bliss, Lawnchair, Nova, Pixel Launcher, and others.
+
+### Xposed API
+
+The module uses the **legacy Xposed API 82** (`de.robv.android.xposed:api:82`) and declares `xposedminversion=93`, which turns on the *new XSharedPreferences* so `system_server` can read the module's settings.
+
+Current frameworks support API 82 and the modern libxposed API 101+. The modern API 100 has been dropped by LSPosed 2.0.1+ and Vector 2.1+. API 82 is therefore the only one that works on every framework version, old and new.
 
 ## Installation
 
-### Option 1 — Télécharger un APK compilé (recommandé)
+### Option 1: download a prebuilt APK (recommended)
 
-1. Aller dans l'onglet **Releases** du repo.
-2. Télécharger `launcher-injector-vX.Y-debug.apk`.
-3. L'installer sur le téléphone.
+1. Open the **Releases** page of this repository.
+2. Download `launcher-injector-vX.Y.apk`.
+3. Install it on your device.
 
-### Option 2 — Compiler via GitHub Actions
+### Option 2: build with GitHub Actions
 
-1. Fork ce repo.
-2. Onglet **Actions** → workflow **Build APK** → **Run workflow**.
-3. Quand le run est vert, télécharger l'artifact `launcher-injector-debug`.
+1. Fork this repository.
+2. **Actions** tab → **Build APK** workflow → **Run workflow**.
+3. When the run is green, download the `launcher-injector-debug` artifact.
 
-### Option 3 — Compiler localement
+### Option 3: build locally
 
 ```bash
 git clone https://github.com/<user>/launcher-injector.git
@@ -85,84 +87,87 @@ cd launcher-injector
 # → app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Ou ouvrir le dossier dans **Android Studio** et Build → Build APK.
+Or open the folder in **Android Studio** and use Build → Build APK.
 
-## Utilisation
+## Usage
 
-1. Installer l'APK.
-2. Ouvrir **LSPosed Manager** → onglet **Modules** → activer **Launcher Injector**.
-3. Cocher la scope **Android System** (normalement déjà pré-cochée).
-4. **Reboot**.
-5. Ouvrir l'app Launcher Injector :
-   - Appuyer sur **Ajouter une activité**.
-   - Choisir l'app cible (les apps système sont triées en tête avec un préfixe ⚙).
-   - Choisir l'activité à injecter. Chaque activité indique si elle est `exported` : seules les exportées pourront être démarrées par le launcher.
-6. **Reboot**.
-7. L'activité apparaît dans le tiroir du launcher avec son icône et son nom d'origine.
+1. Install the APK.
+2. Open **LSPosed** or **Vector** → **Modules** → enable **Launcher Injector**.
+3. Check the **System Framework** (`android`) scope. It is usually preselected.
+4. **Reboot.**
+5. Open Launcher Injector:
+   - Tap **Add an activity**.
+   - Pick the target app. System apps are listed first, marked with ⚙.
+   - Pick the activity to inject. Each activity shows whether it is `exported`: only exported activities can be started by a launcher.
+6. **Reboot.**
+7. The activity now shows up in the app drawer with its own icon and label.
 
-Pour retirer une entrée : long-press dessus dans la liste, puis **Retirer**, puis reboot.
+To remove an entry, long-press it in the list, tap **Remove**, then reboot.
 
-## Exemple : Advanced Privacy sur /e/OS
+If the app shows **"Module not active"**, the framework has not enabled the module yet. Your choices would be saved but the system could not read them. Enable the module, reboot, and reopen the app.
 
-| Paramètre          | Valeur                                                         |
-|--------------------|----------------------------------------------------------------|
-| Package            | `foundation.e.advancedprivacy`                                 |
-| Activité           | `foundation.e.advancedprivacy.main.MainActivity`               |
-| Exported           | ✓                                                              |
-| Catégorie d'origine | `android.intent.category.INFO` (builds release /e/OS), d'où son absence du drawer |
+## Example: Advanced Privacy on /e/OS
 
-## Icône du module
+| Field             | Value                                                                  |
+|-------------------|------------------------------------------------------------------------|
+| Package           | `foundation.e.advancedprivacy`                                         |
+| Activity          | `foundation.e.advancedprivacy.main.MainActivity`                       |
+| Exported          | ✓                                                                      |
+| Original category | `android.intent.category.INFO` on /e/OS release builds, which is why it is missing from the drawer |
 
-L'icône est celle de [TrollBox](https://github.com/1992Ade/TrollBox) (cube blanc sur dégradé orange→violet), générée depuis `Resources/icon-1024.png` :
+## Languages
 
-- `mipmap-*dpi/ic_launcher.png` et `ic_launcher_round.png` : versions carrée arrondie et ronde, pour Android 7 et antérieur.
-- `drawable-nodpi/ic_launcher_art.png` : version pleine page (432×432) utilisée comme calque de fond de l'adaptive icon (Android 8+). Le cube reste dans la zone sûre, il n'est pas rogné par les masques du launcher.
+The app is available in English (default), French, German, Spanish, Italian, Portuguese, Dutch, Polish, Russian, Turkish, Simplified Chinese and Japanese. It follows the system language. On Android 13+, you can also pick its language under Settings → Apps → Launcher Injector → Language.
 
-Pour changer d'icône, remplacer ces fichiers (même noms, mêmes tailles).
+Translations live in `app/src/main/res/values-<lang>/strings.xml`. To add a language, copy `values/strings.xml` into a new `values-<lang>` folder, translate it, and add the locale to `app/src/main/res/xml/locales_config.xml`.
 
-## Limites
+## Module icon
 
-| Limite | Détail |
-|--------|--------|
-| Activité `exported="false"` | Le launcher ne pourra pas la démarrer (SecurityException). Le picker affiche un warning. Pour contourner, il faudrait aussi hooker `ActivityTaskManagerService` — pas inclus dans cette version. |
-| Reboot requis | Après chaque ajout/retrait et après activation du module. Les launchers cachent leur drawer, un reboot garantit la relecture. |
-| `XSharedPreferences` sur Android récent | Le fichier de prefs doit être lisible depuis `system_server`. Le code tente `MODE_WORLD_READABLE` puis chmod. Si les injections ne s'appliquent pas, ouvrir l'UI une fois (ce qui ré-écrit et chmod le fichier). |
-| Pas compatible iOS | Oui, c'est marqué. |
+The icon comes from [TrollBox](https://github.com/1992Ade/TrollBox) (a white cube on an orange-to-purple gradient), generated from its `Resources/icon-1024.png`:
 
-## Debug
+- `mipmap-*dpi/ic_launcher.png` and `ic_launcher_round.png`: rounded-square and round versions for Android 7 and below.
+- `drawable-nodpi/ic_launcher_art.png`: full-bleed version (432×432) used as the background layer of the adaptive icon on Android 8+. The cube stays within the safe zone, so launcher masks never crop it.
 
-Les logs du hook sont taggés `LauncherInjector` et visibles dans logcat :
+To change the icon, replace these files, keeping the same names and sizes.
+
+## Limitations
+
+| Limitation | Details |
+|------------|---------|
+| Non-exported activity | The launcher cannot start an activity marked `exported="false"` (SecurityException). The picker warns about it. Working around it would also require hooking `ActivityTaskManagerService`, which this version does not do. |
+| Reboot required | After enabling the module and after every change. Launchers cache their drawer, and a reboot guarantees a fresh read. |
+| Framework must be active | The settings are only readable by `system_server` when the module is enabled in LSPosed or Vector. The app shows a warning otherwise. |
+| ROM changes | The hook targets AOSP internals. A heavily modified ROM could rename them. The module then does nothing and logs it. |
+
+## Debugging
+
+The hook logs to logcat with the `LauncherInjector` tag:
 
 ```bash
 adb logcat | grep LauncherInjector
 ```
 
-Vérifier également :
+At boot, it reports whether the settings file is readable and which `queryIntentActivitiesInternal` methods were hooked. If it says nothing was found, your ROM uses different internals: open an issue with the log and your Android version.
 
-```bash
-# Le fichier de prefs doit être en -rw-r--r--
-adb shell ls -l /data/data/fr.trollbox.injector/shared_prefs/injector_prefs.xml
-
-# Le module est bien listé par LSPosed
-adb shell dumpsys package fr.trollbox.injector | head -20
-```
-
-## Structure du projet
+## Project layout
 
 ```
 launcher-injector/
 ├── .github/workflows/
-│   ├── build.yml         ← compile un APK debug à chaque push + manuel
-│   └── release.yml       ← crée une Release GitHub avec APK à chaque tag vX.Y
+│   ├── build.yml          ← builds a debug APK on every push, or manually
+│   └── release.yml        ← creates a GitHub Release with the APK on every vX.Y tag
 ├── app/
 │   ├── build.gradle.kts
 │   └── src/main/
 │       ├── AndroidManifest.xml
-│       ├── assets/xposed_init          ← pointe vers XposedHook
+│       ├── assets/xposed_init           ← points to XposedHook
 │       ├── java/fr/trollbox/injector/
-│       │   ├── MainActivity.kt         ← UI de sélection
-│       │   └── XposedHook.kt           ← le hook system_server
-│       └── res/                        ← layout, strings, icônes
+│       │   ├── MainActivity.kt          ← picker UI
+│       │   └── XposedHook.kt            ← the system_server hook
+│       └── res/
+│           ├── values*/strings.xml      ← English + 11 translations
+│           ├── xml/locales_config.xml   ← per-app language list (Android 13+)
+│           └── mipmap-*/, drawable*/    ← icons
 ├── gradle/wrapper/
 ├── gradlew
 ├── build.gradle.kts
@@ -170,17 +175,47 @@ launcher-injector/
 └── README.md
 ```
 
-## Publier une version
+## Signing
 
-Une Release GitHub (avec APK attaché) est générée automatiquement à chaque push de tag :
+By default, each release APK is signed with a **throwaway key generated for that build**, the same way debug builds are signed. Nothing to configure: the APK installs right away.
+
+The catch: two versions never share the same key, so Android refuses to install a new version over the previous one. **Uninstall the old version first.** Your list of injected activities is lost with it, so add them again after installing.
+
+### Optional: persistent key
+
+To get updates that install over the previous version, sign with your own key, stored in the repository secrets:
+
+1. Create the keystore once (needs a JDK, for instance `brew install openjdk` on macOS):
+
+   ```bash
+   keytool -genkeypair -v -storetype PKCS12 -keystore launcher-injector.jks \
+     -alias launcherinjector -keyalg RSA -keysize 4096 -validity 10000
+   ```
+
+2. Add four secrets under **Settings → Secrets and variables → Actions → New repository secret**:
+
+   | Secret | Value |
+   |--------|-------|
+   | `KEYSTORE_BASE64` | output of `base64 -i launcher-injector.jks` (macOS) or `base64 -w0 launcher-injector.jks` (Linux) |
+   | `KEYSTORE_PASSWORD` | the password you picked |
+   | `KEY_ALIAS` | `launcherinjector` |
+   | `KEY_PASSWORD` | the same password (PKCS12 uses one password) |
+
+3. Back up the keystore and its password outside the repository.
+
+The **Release APK** workflow picks the key up automatically when `KEYSTORE_BASE64` is set. Keep that key forever from then on.
+
+## Publishing a release
+
+Every pushed tag creates a GitHub Release with the APK attached:
 
 ```bash
 git tag v1.0
 git push origin v1.0
 ```
 
-Ou manuellement : Actions → **Release APK** → Run workflow → entrer le tag.
+Or manually: **Actions** → **Release APK** → **Run workflow**, then enter the tag.
 
-## Licence
+## License
 
-MIT. Fait maison, aucune garantie, à toi de savoir ce que tu fais quand tu modifies le comportement de `system_server`.
+MIT. Provided as is, with no warranty. Changing the behavior of `system_server` is your own responsibility.
