@@ -80,7 +80,8 @@ jobs:
             Download `launcher-injector-*.apk` below and install it on your device.
 
             **After installing:**
-            1. Open LSPosed or Vector → Modules → enable **Launcher Injector**.
-            2. Check the **System Framework** (android) scope.
-            3. Reboot.
-            4. Open the app, add the activities to inject, reboot.
+            1. Uninstall any previous version first: each release is signed with its own key.
+            2. Open LSPosed or Vector → Modules → enable **Launcher Injector**.
+            3. In its scope, check both **System Framework** (android) and **Launcher Injector** itself.
+            4. Reboot.
+            5. Open the app, add the activities to inject, check they show ✓, then reboot.
